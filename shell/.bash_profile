@@ -17,10 +17,6 @@ export PATH=$PATH:/Users/iparipsa/.lein
 GPG_TTY=`tty`
 export GPG_TTY
 
-# commonly used dirs
-alias rea='cd ~/BOK/Work/Projects/REA'
-alias proj='cd ~/BOK/Work/Projects'
-
 # git
 alias g='git status'
 alias gd='git diff'
