@@ -25,6 +25,8 @@ if [[ -n "$OPT_HOMEBREW" ]]; then
   export PATH="/Applications/Sublime Text.app/Contents/SharedSupport/bin:$PATH"
   # Python (Jmake-managed, macOS only)
   export PATH="$OPT_HOMEBREW/opt/python@3.12/libexec/bin:$PATH"
+  # JetBrains IDE launchers: idea, pycharm (macOS only)
+  export PATH="/Applications/IntelliJ IDEA.app/Contents/MacOS:/Applications/PyCharm.app/Contents/MacOS:$PATH"
 fi
 
 # ── Oh-My-Zsh ────────────────────────────────────────
@@ -73,8 +75,10 @@ fi
 # ── Work-specific config ─────────────────────────────
 [[ -f "$HOME/.workrc" ]] && source "$HOME/.workrc"
 
-# Java
-export JAVA_HOME=$(/usr/libexec/java_home -v 25)
+# Java (macOS only)
+if [[ "$OSTYPE" == darwin* ]]; then
+  JAVA_HOME=$(/usr/libexec/java_home -v 25 2>/dev/null) && export JAVA_HOME
+fi
 
 # Claude: start interactive sessions with Remote Control, named after the folder.
 # Skips -p/--print runs and calls that already pass --remote-control.
