@@ -72,3 +72,17 @@ fi
 
 # ── Work-specific config ─────────────────────────────
 [[ -f "$HOME/.workrc" ]] && source "$HOME/.workrc"
+
+# Java
+export JAVA_HOME=$(/usr/libexec/java_home -v 25)
+
+# Claude: start interactive sessions with Remote Control, named after the folder.
+# Skips -p/--print runs and calls that already pass --remote-control.
+# Use `command claude` for a local-only session.
+claude() {
+  if [[ " $* " == *" -p "* || " $* " == *" --print "* || " $* " == *" --remote-control"* ]]; then
+    command claude "$@"
+  else
+    command claude --remote-control="$(basename "$PWD")" "$@"
+  fi
+}
