@@ -90,3 +90,17 @@ claude() {
     command claude --remote-control="$(basename "$PWD")" "$@"
   fi
 }
+
+camon() {
+  echo "Quitting G HUB and Google Drive..."
+  osascript -e 'quit app "Google Drive"' 2>/dev/null
+  pkill -U "$USER" -f lghub 2>/dev/null
+  sleep 3
+  pkill -U "$USER" -f "Google Drive" 2>/dev/null
+  killall ptpcamerad 2>/dev/null
+  echo "Turn the camera on (or unplug and replug it), then select 'Sony Camera (Imaging Edge)' in your meeting app."
+  read "?Press Enter once you can see the picture... "
+  open -a lghub
+  open -a "Google Drive"
+  echo "G HUB and Google Drive are back. Camera should stay connected."
+}
